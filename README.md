@@ -438,19 +438,16 @@ The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 ```
 
----
-
-## 🙏 Remerciements
-
-- **[Chart.js](https://www.chartjs.org/)** — bibliothèque de graphiques utilisée pour les histogrammes
-- **[Hyndman & Fan (1996)](https://www.jstor.org/stable/2684934)** — référence pour les 9 types de quantiles
-- **[Beasley, Springer & Moro (1977)](https://doi.org/10.2307/2346598)** — approximation de l'inverse de la CDF normale
 
 ---
 
 <div align="center">
 
-**Data Preprocessing Lab** — AMINE AIT ALI  **Data & Ai engineer**
+**Data Preprocessing Lab**  
+*by* **Amine Ait Ali** · Data & AI Engineer
+
+[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
+[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
 
 [⬆ Retour en haut](#-data-preprocessing-lab)
 
