@@ -44,7 +44,7 @@ L'objectif est de rendre **visuellement compréhensible** l'impact de chaque tra
 │  Standardisation │   Normalisation  │     Data Cleaning     │
 │     v3.0         │      v4.0        │        v2.0           │
 │                  │                  │                       │
-│  4 méthodes      │  5 méthodes      │  11 catégories        │
+│  4 méthodes      │  6 méthodes      │  11 catégories        │
 │  Diagnostic IA   │  Diagnostic IA   │  Datasets intégrés    │
 │  Import CSV      │  Import CSV      │  Avant / Après        │
 └──────────────────┴──────────────────┴───────────────────────┘
@@ -92,8 +92,8 @@ Met les features à la même échelle dans un intervalle défini. Version la plu
 | 02 | **MaxAbs** | `X / max|X|` | `[-1, 1]` — préserve le signe |
 | 03 | **Robust Scaler** | `(X - médiane) / IQR` | Non borné |
 | 04 | **Quantile uniforme** | rang percentile (Hyndman-Fan 7) | `[0, 1]` |
-| 04 | **Quantile normal** | `Φ⁻¹(F(X))` (approx. Beasley-Springer-Moro) | Gaussien |
-| 05 | **Decimal Scaling** | `X / 10^k` avec `k = ceil(log10(max|X|))` | `[-1, 1]` |
+| 05 | **Quantile normal** | `Φ⁻¹(F(X))` (approx. Beasley-Springer-Moro) | Gaussien |
+| 06 | **Decimal Scaling** | `X / 10^k` avec `k = ceil(log10(max|X|))` | `[-1, 1]` |
 
 #### Améliorations v4.0
 
@@ -228,7 +228,7 @@ Arbre de décision (exemple — données avec outlier) :
 data-preprocessing-lab/
 │
 ├── standardisation_v3.html      # Outil 1 — Standardisation (4 méthodes)
-├── normalisation_v4.html         # Outil 2 — Normalisation (5 méthodes)
+├── normalisation_v4.html         # Outil 2 — Normalisation (6 méthodes)
 ├── data_cleaning_v2.html         # Outil 3 — Data Cleaning (11 catégories)
 │
 └── README.md                     # Ce fichier
@@ -245,7 +245,7 @@ data-preprocessing-lab/
 
 ```bash
 # Cloner le dépôt
-git clone https://github.com/votre-username/data-preprocessing-lab.git
+git clone https://github.com/amine-LabsCraft/data-preprocessing-lab.git
 
 # Ouvrir un outil dans votre navigateur
 open standardisation_v3.html       # macOS
@@ -415,9 +415,6 @@ Ce projet est utile pour :
 - 👨‍🏫 **Enseignants** — illustrer les méthodes en cours avec des exemples interactifs
 - 🔍 **Explorateur de données** — tester rapidement quelle méthode convient à un nouveau dataset
 - 📝 **Présentations** — démontrer en direct la différence entre Z-Score et Robust sur des données réelles
-
----
-
 
 ---
 
