@@ -450,7 +450,7 @@ copies or substantial portions of the Software.
 
 <div align="center">
 
-**Data Preprocessing Lab** — fait avec ❤️ pour la communauté data science
+**Data Preprocessing Lab** — AMINE AIT ALI  **Data & Ai engineer**
 
 [⬆ Retour en haut](#-data-preprocessing-lab)
 
