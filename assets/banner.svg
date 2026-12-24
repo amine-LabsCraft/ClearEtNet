@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
+  <title id="t">ClearEtNet, Data Preprocessing Lab</title>
+  <desc id="d">Animation : les valeurs 2, 4, 6, 8, 10 et 100. Min-Max écrase les cinq premières dans 8 % de l'échelle, Robust Scaler les rend lisibles.</desc>
+  <style>
+    text { font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+    .logo { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 66px; }
+    .name { font-size: 21px; font-weight: 700; }
+    .fml  { font-size: 17px; fill: #a3a3c2; }
+    .lab  { font-size: 17px; fill: #e8e8f5; }
+    .say  { font-size: 17px; fill: #c9c9de; }
+
+    /* État de base = état final (Robust), affiché tel quel si les animations sont réduites */
+    .s1, .s2 { opacity: 0; }
+    .s3 { opacity: 1; }
+    .p1 { transform: translate(186.7px, 226px); }
+    .p2 { transform: translate(288px, 226px); }
+    .p3 { transform: translate(389.3px, 226px); }
+    .p4 { transform: translate(490.7px, 226px); }
+    .p5 { transform: translate(592px, 226px); }
+    .p6 { transform: translate(920px, 226px); }
+
+    .s1, .s2, .s3, .p { animation-duration: 14s; animation-iteration-count: infinite; }
+    .p { animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+    .s1 { animation-name: s1; } .s2 { animation-name: s2; } .s3 { animation-name: s3; }
+    .p1 { animation-name: p1; } .p2 { animation-name: p2; } .p3 { animation-name: p3; }
+    .p4 { animation-name: p4; } .p5 { animation-name: p5; } .p6 { animation-name: p6; }
+
+    @keyframes s1 { 0%, 21% { opacity: 1; } 24%, 97% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes s2 { 0%, 26% { opacity: 0; } 30%, 52% { opacity: 1; } 55%, 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 58% { opacity: 0; } 62%, 93% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+    @keyframes p1 { 0%, 21% { transform: translate(75.2px, 208px); } 30%, 52% { transform: translate(60px, 226px); }    61%, 93% { transform: translate(186.7px, 226px); } 100% { transform: translate(75.2px, 208px); } }
+    @keyframes p2 { 0%, 21% { transform: translate(90.4px, 231px); } 30%, 52% { transform: translate(75.5px, 226px); }  61%, 93% { transform: translate(288px, 226px); }   100% { transform: translate(90.4px, 231px); } }
+    @keyframes p3 { 0%, 21% { transform: translate(105.6px, 203px); } 30%, 52% { transform: translate(91px, 226px); }   61%, 93% { transform: translate(389.3px, 226px); } 100% { transform: translate(105.6px, 203px); } }
+    @keyframes p4 { 0%, 21% { transform: translate(120.8px, 229px); } 30%, 52% { transform: translate(106.5px, 226px); } 61%, 93% { transform: translate(490.7px, 226px); } 100% { transform: translate(120.8px, 229px); } }
+    @keyframes p5 { 0%, 21% { transform: translate(136px, 212px); } 30%, 52% { transform: translate(122px, 226px); }    61%, 93% { transform: translate(592px, 226px); }   100% { transform: translate(136px, 212px); } }
+    @keyframes p6 { 0%, 21% { transform: translate(820px, 206px); } 30%, 52% { transform: translate(820px, 226px); }    61%, 93% { transform: translate(920px, 226px); }   100% { transform: translate(820px, 206px); } }
+
+    @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .p { animation: none; } }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#17172a" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="878" height="328" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="880" height="330" fill="#0a0a0f"/>
+    <rect width="880" height="330" fill="url(#grid)"/>
+
+    <text class="logo" x="42" y="82" fill="#ffffff" textLength="170" lengthAdjust="spacingAndGlyphs">Clear</text>
+    <text class="logo" x="218" y="82" fill="none" stroke="#00e5ff" stroke-width="1.6" textLength="186" lengthAdjust="spacingAndGlyphs">EtNet</text>
+    <text x="44" y="116" font-size="17" fill="#a3a3c2">Data Preprocessing Lab</text>
+
+    <g class="s1">
+      <text class="name" x="44" y="170" fill="#ff9d00">X brut</text>
+      <text class="lab" x="106" y="264" text-anchor="middle">2 à 10</text>
+      <text class="lab" x="832" y="264" text-anchor="end">100</text>
+      <text class="say" x="44" y="302">Six valeurs, dont une aberrante.</text>
+    </g>
+    <g class="s2">
+      <text class="name" x="44" y="170" fill="#ff5c8f">Min-Max</text>
+      <text class="fml" x="152" y="170">(X − min) / (max − min)</text>
+      <text class="lab" x="50" y="264">0 à 0,08</text>
+      <text class="lab" x="826" y="264" text-anchor="end">1</text>
+      <text class="say" x="44" y="302">L'outlier étire l'échelle : cinq points tiennent dans 8 %.</text>
+    </g>
+    <g class="s3">
+      <text class="name" x="44" y="170" fill="#aaff00">Robust Scaler</text>
+      <text class="fml" x="228" y="170">(X − médiane) / IQR</text>
+      <text class="lab" x="186.7" y="264" text-anchor="middle">−1</text>
+      <text class="lab" x="288" y="264" text-anchor="middle">−0,6</text>
+      <text class="lab" x="389.3" y="264" text-anchor="middle">−0,2</text>
+      <text class="lab" x="490.7" y="264" text-anchor="middle">0,2</text>
+      <text class="lab" x="592" y="264" text-anchor="middle">0,6</text>
+      <text x="836" y="264" text-anchor="end" font-size="17" fill="#ff5c8f">18,6 →</text>
+      <text class="say" x="44" y="302">Médiane et IQR l'ignorent : les cinq points se distinguent.</text>
+    </g>
+
+    <path d="M44 226H836" stroke="#3a3a55" stroke-width="2" stroke-linecap="round"/>
+
+    <circle class="p p1" r="10" fill="#00e5ff" stroke="#0a0a0f" stroke-width="2"/>
+    <circle class="p p2" r="10" fill="#00e5ff" stroke="#0a0a0f" stroke-width="2"/>
+    <circle class="p p3" r="10" fill="#00e5ff" stroke="#0a0a0f" stroke-width="2"/>
+    <circle class="p p4" r="10" fill="#00e5ff" stroke="#0a0a0f" stroke-width="2"/>
+    <circle class="p p5" r="10" fill="#00e5ff" stroke="#0a0a0f" stroke-width="2"/>
+    <circle class="p p6" r="12" fill="#ff3c78" stroke="#0a0a0f" stroke-width="2"/>
+  </g>
+  <rect x="1" y="1" width="878" height="328" rx="14" fill="none" stroke="#2a2a3f" stroke-width="2"/>
+</svg>

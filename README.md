@@ -1,123 +1,83 @@
+<div align="center">
+
+<img src="assets/banner.svg" alt="ClearEtNet : les mêmes six valeurs vues brutes, puis avec Min-Max, puis avec Robust Scaler" width="100%">
+
 # 🧪 Data Preprocessing Lab
 
-> **Suite pédagogique interactive pour la préparation des données en Machine Learning**
-> Standardisation · Normalisation · Data Cleaning — 100% HTML/CSS/JS, zéro backend.
+**Une suite pédagogique interactive pour préparer ses données en Machine Learning.**<br>
+Data Cleaning · Outliers · Standardisation · Normalisation, en HTML/CSS/JS et sans backend.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](.)
-[![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](.)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)](.)
-[![Chart.js](https://img.shields.io/badge/Chart.js-4.4.1-FF6384?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
-[![No Backend](https://img.shields.io/badge/Backend-None-lightgrey)](.)
-[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9C%93-brightgreen)](.)
+[![Licence MIT](https://img.shields.io/badge/Licence-MIT-aaff00?style=flat-square&labelColor=12121a)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=F7DF1E&labelColor=12121a)](#-aperçu-technique)
+[![Chart.js 4.4.1](https://img.shields.io/badge/Chart.js-4.4.1-ff3c78?style=flat-square&logo=chartdotjs&logoColor=ff3c78&labelColor=12121a)](https://www.chartjs.org/)
+[![Backend : aucun](https://img.shields.io/badge/Backend-aucun-007f96?style=flat-square&labelColor=12121a)](#-installation-et-utilisation)
+[![Dernier commit](https://img.shields.io/github/last-commit/amine-LabsCraft/ClearEtNet?style=flat-square&label=Dernier%20commit&color=bf80ff&labelColor=12121a)](https://github.com/amine-LabsCraft/ClearEtNet/commits/main)
 
----
+[**▶ Essayer Data Cleaning**](https://htmlpreview.github.io/?https://github.com/amine-LabsCraft/ClearEtNet/blob/main/StanNormNett/Data%20cleaning/cleaning2.html) &nbsp;·&nbsp;
+[**🗺️ Voir la carte mentale**](https://htmlpreview.github.io/?https://github.com/amine-LabsCraft/ClearEtNet/blob/main/StanNormNett/schema.html) &nbsp;·&nbsp;
+[**🚀 Installer**](#-installation-et-utilisation) &nbsp;·&nbsp;
+[**🧭 Choisir une méthode**](#-quelle-méthode-choisir-)
 
-## 📋 Table des matières
-
-- [Aperçu du projet](#-aperçu-du-projet)
-- [Les 3 outils](#-les-3-outils)
-  - [Standardisation v3.0](#1-standardisation-v30)
-  - [Normalisation v4.0](#2-normalisation-v40)
-  - [Data Cleaning v2.0](#3-data-cleaning-v20)
-- [Fonctionnalités communes](#-fonctionnalités-communes)
-- [Diagnostic automatique](#-diagnostic-automatique)
-- [Les 9 méthodes couvertes](#-les-9-méthodes-couvertes)
-- [Structure du projet](#-structure-du-projet)
-- [Installation et utilisation](#-installation-et-utilisation)
-- [Aperçu technique](#-aperçu-technique)
-- [Contribuer](#-contribuer)
-- [Licence](#-licence)
+</div>
 
 ---
 
 ## 🎯 Aperçu du projet
 
-**Data Preprocessing Lab** est une suite de 3 outils éducatifs entièrement autonomes — chaque fichier HTML s'ouvre directement dans un navigateur sans aucune installation, serveur ou dépendance backend.
+Chaque outil est un fichier HTML autonome : on l'ouvre dans un navigateur, on charge des données, et on voit l'effet de la transformation avant/après, avec statistiques et explications.
 
-L'objectif est de rendre **visuellement compréhensible** l'impact de chaque transformation sur les données : chaque outil affiche un aperçu avant/après avec statistiques, histogrammes et explications pédagogiques détaillées.
+L'animation du haut utilise de vraies valeurs, calculées par l'outil Normalisation :
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                   DATA PREPROCESSING LAB                    │
-├──────────────────┬──────────────────┬───────────────────────┤
-│  Standardisation │   Normalisation  │     Data Cleaning     │
-│     v3.0         │      v4.0        │        v2.0           │
-│                  │                  │                       │
-│  4 méthodes      │  6 méthodes      │  11 catégories        │
-│  Diagnostic IA   │  Diagnostic IA   │  Datasets intégrés    │
-│  Import CSV      │  Import CSV      │  Avant / Après        │
-└──────────────────┴──────────────────┴───────────────────────┘
-```
+| | | | | | | |
+|---|---:|---:|---:|---:|---:|---:|
+| **X brut** | 2 | 4 | 6 | 8 | 10 | **100** |
+| **Min-Max** | 0 | 0,02 | 0,04 | 0,06 | 0,08 | **1** |
+| **Robust Scaler** | −1 | −0,6 | −0,2 | 0,2 | 0,6 | **18,6** |
 
----
+Une seule valeur aberrante suffit pour que Min-Max écrase tout le reste. Sur ces données, le diagnostic automatique donne **80/100 à Robust Scaler** et 60/100 à Min-Max.
 
-## 🛠 Les 3 outils
+<details>
+<summary><b>📋 Table des matières</b></summary>
 
-### 1. Standardisation v3.0
+- [Les 4 outils](#-les-4-outils)
+- [Quelle méthode choisir ?](#-quelle-méthode-choisir-)
+- [Cas d'usage](#-cas-dusage)
+- [Les 9 méthodes de mise à l'échelle](#-les-9-méthodes-de-mise-à-léchelle)
+- [Import, résultats et export](#-import-résultats-et-export)
+- [Installation et utilisation](#-installation-et-utilisation)
+- [Structure du projet](#-structure-du-projet)
+- [Aperçu technique](#-aperçu-technique)
+- [Limites connues](#-limites-connues)
+- [Contribuer](#-contribuer)
+- [Auteur et licence](#-dernière-ligne-du-dataset)
 
-**Fichier :** `standardisation_v3.html`
-
-Transforme des données numériques pour les centrer autour de 0 avec un écart-type de 1 (ou selon la méthode choisie). Inclut un **moteur de diagnostic automatique** qui analyse les propriétés statistiques de vos données et recommande la méthode optimale avec une explication détaillée.
-
-#### Méthodes disponibles
-
-| # | Méthode | Formule | Usage recommandé |
-|---|---------|---------|-----------------|
-| 01 | **Z-Score** | `(X - μ) / σ` | ML classique, SVM, PCA, données symétriques |
-| 02 | **Robust Scaler** | `(X - médiane) / IQR` | Données avec outliers, finance, capteurs |
-| 03 | **Mean Normalization** | `(X - μ) / (max - min)` | Recherche académique, comparaisons |
-| 04 | **Unit Vector** | `X / ‖X‖` (L1 ou L2) | NLP, similarité cosinus, embeddings |
-
-#### Modes d'entrée
-
-- **Liste simple** — saisie directe de valeurs séparées par des virgules
-- **Colonnes manuelles** — plusieurs colonnes avec noms personnalisables
-- **Import CSV** — drag & drop ou clic, séparateur auto-détecté (`,` `;` `\t`)
-- **Coller depuis Excel/Sheets** — débouncé, parsing tabulations
+</details>
 
 ---
 
-### 2. Normalisation v4.0
+## 🧰 Les 4 outils
 
-**Fichier :** `normalisation_v4.html`
+| Outil | Ce qu'on y fait | Ouvrir |
+|---|---|---|
+| 🧹 **Data Cleaning** v2.0 | Corriger 11 catégories de problèmes sur des datasets intégrés | [en ligne](https://htmlpreview.github.io/?https://github.com/amine-LabsCraft/ClearEtNet/blob/main/StanNormNett/Data%20cleaning/cleaning2.html) · [fichier](StanNormNett/Data%20cleaning/cleaning2.html) |
+| 🎯 **Outliers** v2 | Détecter les valeurs aberrantes, puis comparer 3 traitements | [fichier](StanNormNett/Outliers/outliers2.html) |
+| ⚖️ **Standardisation** v3.0 | Centrer et réduire avec 4 méthodes, avec diagnostic automatique | [fichier](StanNormNett/StandaNorma/TechniqueStanda/web_stand3.html) |
+| 📏 **Normalisation** v4.0 | Ramener à une même échelle avec 6 méthodes, avec diagnostic automatique | [fichier](StanNormNett/StandaNorma/TechniqueNorma/web_norm.html) |
 
-Met les features à la même échelle dans un intervalle défini. Version la plus avancée de la suite, avec notamment l'implémentation **Hyndman-Fan type 7** pour le calcul des quantiles avec gestion des égalités (tie-aware average-rank).
+Les trois outils marqués « fichier » dessinent leurs graphiques avec Chart.js : [ouvrez-les en local](#-installation-et-utilisation) pour les voir complets.
 
-#### Méthodes disponibles
+<details>
+<summary><b>🧹 Data Cleaning : les 11 catégories et les datasets</b></summary>
 
-| # | Méthode | Formule | Plage résultat |
-|---|---------|---------|----------------|
-| 01 | **Min-Max** | `(X - min) / (max - min)` | `[0, 1]` ou `[-1, 1]` |
-| 02 | **MaxAbs** | `X / max|X|` | `[-1, 1]` — préserve le signe |
-| 03 | **Robust Scaler** | `(X - médiane) / IQR` | Non borné |
-| 04 | **Quantile uniforme** | rang percentile (Hyndman-Fan 7) | `[0, 1]` |
-| 05 | **Quantile normal** | `Φ⁻¹(F(X))` (approx. Beasley-Springer-Moro) | Gaussien |
-| 06 | **Decimal Scaling** | `X / 10^k` avec `k = ceil(log10(max|X|))` | `[-1, 1]` |
+<br>
 
-#### Améliorations v4.0
-
-- Calcul des quantiles par **interpolation linéaire** (Hyndman-Fan type 7) — plus précis que l'indexage direct
-- **Sélection de colonne par onglet** — chaque onglet (liste, CSV, paste) maintient son propre état `selCol`, sans variable globale partagée
-- **Fallback IQR = 0** dans Robust Scaler — utilise `σ` comme diviseur de secours + warning visible
-- **7 méthodes** dans la comparaison (dont Min-Max [-1,1] et Quantile Normal)
-- Export CSV via `Blob + URL.createObjectURL` (compatible Firefox)
-
----
-
-### 3. Data Cleaning v2.0
-
-**Fichier :** `data_cleaning_v2.html`
-
-Outil pédagogique dédié au nettoyage de données. Présente **11 catégories** de problèmes courants avec des datasets réels intégrés, une sélection de méthode par catégorie, et un affichage **avant/après** avec cellules colorées selon le type de correction appliquée.
-
-#### Les 11 catégories
+L'affichage avant/après colore les cellules selon la correction appliquée.
 
 | # | Catégorie | Méthodes disponibles |
 |---|-----------|----------------------|
 | 01 | **Valeurs manquantes** | Suppression, moyenne, médiane, mode, constante |
-| 02 | **Doublons** | Détection & suppression (clé null-safe, déduplication canonique) |
-| 03 | **Outliers** | Suppression IQR, capping (winsorisation), remplacement médiane |
+| 02 | **Doublons** | Détection et suppression (clé null-safe, déduplication canonique) |
+| 03 | **Outliers** | Suppression IQR, capping (winsorisation), remplacement par la médiane |
 | 04 | **Erreurs de type** | Conversion `string → number` automatique |
 | 05 | **Texte inconsistant** | Minuscules, majuscules, capitalisation |
 | 06 | **Espaces parasites** | Trim sur toutes les colonnes textuelles |
@@ -125,9 +85,7 @@ Outil pédagogique dédié au nettoyage de données. Présente **11 catégories*
 | 08 | **Standardisation** | Z-Score pour variables multi-échelles |
 | 09 | **Données temporelles** | Parsing multi-formats ISO, extraction (année/mois/jour), calcul d'écarts, forward/backward fill |
 | 10 | **Encodage catégoriel** | One-Hot Encoding, Label Encoding, encodage par fréquence relative |
-| 11 | **Cohérence sémantique** | Âges hors bornes [0-120], salaires négatifs, dates d'embauche < naissance |
-
-#### Datasets pédagogiques intégrés
+| 11 | **Cohérence sémantique** | Âges hors bornes [0-120], salaires négatifs, dates d'embauche antérieures à la naissance |
 
 | Dataset | Catégorie | Description |
 |---------|-----------|-------------|
@@ -138,82 +96,137 @@ Outil pédagogique dédié au nettoyage de données. Présente **11 catégories*
 | `products_type` | Erreurs de type | Prix/stock stockés en string |
 | `employees_text` | Texte inconsistant | Noms/genres/pays en casse mixte |
 | `clients_spaces` | Espaces | Noms/emails avec espaces parasites |
-| `revenue_log` | Log transform | Revenus entreprises (8 500 → 95 000 000) |
+| `revenue_log` | Log transform | Revenus d'entreprises (8 500 → 95 000 000) |
 | `sensors_scale` | Standardisation | 4 capteurs : temp_C, pression_Pa, humidité, CO₂ |
 | `dates_mixed` | Dates | 4 formats différents dans la même colonne |
 | `categories_encoding` | Encodage | Produits avec catégorie/marque/région |
 | `semantic_errors` | Cohérence | Âges négatifs, salaires < 0, dates incohérentes |
 
+</details>
+
+<details>
+<summary><b>🎯 Outliers : détection et traitements</b></summary>
+
+<br>
+
+| Étape | Choix proposés |
+|---|---|
+| **Données** | 3 démos (salaires, capteurs industriels, données médicales), saisie manuelle ou import CSV |
+| **Détection** | IQR × 1,5 ou Z-Score avec seuil à 3 |
+| **Traitement** | Suppression, capping (winsorisation) ou transformation log |
+| **Résultat** | Application étape par étape, comparaison des 3 traitements, export CSV |
+
+</details>
+
+<details>
+<summary><b>⚖️ Standardisation : les 4 méthodes</b></summary>
+
+<br>
+
+Centre les données numériques, et les réduit selon la méthode choisie.
+
+| # | Méthode | Formule | Usage recommandé |
+|---|---------|---------|-----------------|
+| 01 | **Z-Score** | `(X - μ) / σ` | ML classique, SVM, PCA, données symétriques |
+| 02 | **Robust Scaler** | `(X - médiane) / IQR` | Données avec outliers, finance, capteurs |
+| 03 | **Mean Normalization** | `(X - μ) / (max - min)` | Recherche académique, comparaisons |
+| 04 | **Unit Vector** | `X / ‖X‖` (L1 ou L2) | NLP, similarité cosinus, embeddings |
+
+</details>
+
+<details>
+<summary><b>📏 Normalisation : les 6 méthodes et les nouveautés v4.0</b></summary>
+
+<br>
+
+| # | Méthode | Formule | Plage résultat |
+|---|---------|---------|----------------|
+| 01 | **Min-Max** | `(X - min) / (max - min)` | `[0, 1]` ou `[-1, 1]` |
+| 02 | **MaxAbs** | `X / max\|X\|` | `[-1, 1]`, préserve le signe |
+| 03 | **Robust Scaler** | `(X - médiane) / IQR` | Non borné |
+| 04 | **Quantile uniforme** | rang percentile (Hyndman-Fan 7) | `[0, 1]` |
+| 05 | **Quantile normal** | `Φ⁻¹(F(X))` (approx. Beasley-Springer-Moro) | Gaussien |
+| 06 | **Decimal Scaling** | `X / 10^k` avec `k = ceil(log10(max\|X\|))` | `[-1, 1]` |
+
+- Quantiles calculés par **interpolation linéaire** (Hyndman-Fan type 7), plus précis que l'indexage direct, avec gestion des égalités par rang moyen
+- **Sélection de colonne par onglet** : chaque onglet (liste, CSV, coller) garde son propre état `selCol`
+- **IQR = 0** dans Robust Scaler : `σ` sert de diviseur de secours, avec un avertissement visible
+- **7 variantes** dans la comparaison, dont Min-Max [-1, 1] et Quantile normal
+- Export CSV via `Blob + URL.createObjectURL`, compatible Firefox
+
+</details>
+
 ---
 
-## ⚙️ Fonctionnalités communes
+## 🧭 Quelle méthode choisir ?
 
-Tous les outils partagent les mêmes fonctionnalités d'entrée/sortie :
+Ce schéma résume les règles de score du diagnostic de l'outil Normalisation :
 
-### Import de données
+```mermaid
+flowchart LR
+    A(["Vos données"]) --> B{"Outliers ?<br/>IQR × 1,5"}
+    B -- "au moins 2, ou 1 seul<br/>avec asymétrie > 1" --> R["Robust Scaler"]
+    B -- "non" --> C{"Valeurs négatives,<br/>centrées sur 0 ?"}
+    C -- "oui" --> M["MaxAbs"]
+    C -- "non" --> D{"Asymétrie > 2 ?"}
+    D -- "oui" --> Q["Quantile"]
+    D -- "non" --> N["Min-Max"]
+
+    classDef depart fill:#12121a,stroke:#e8e8f5,color:#e8e8f5
+    classDef question fill:#12121a,stroke:#00e5ff,color:#e8e8f5
+    classDef methode fill:#aaff00,stroke:#5c8a00,color:#0a0a0f
+    class A depart
+    class B,C,D question
+    class R,M,Q,N methode
+```
+
+Dans l'application, le diagnostic va plus loin :
+
+1. Il calcule skewness, kurtosis (excès), nombre d'outliers, présence de négatifs et magnitude maximale
+2. Il attribue un **score sur 100** à chaque méthode
+3. Il affiche un **arbre de décision** pas à pas
+4. Il explique **pourquoi les autres méthodes conviennent moins**
+5. Il propose d'**appliquer directement** la méthode recommandée
+
+<details>
+<summary><b>Exemple avec le preset « Avec outlier » (10, 20, … 90, 1000)</b></summary>
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│  LISTE SIMPLE  │  COLONNES  │  CSV  │  COLLER TABLEAU   │
-├─────────────────────────────────────────────────────────┤
-│  10, 20, 30... │  A: 1,2,3  │  .csv │  Ctrl+V Excel     │
-│                │  B: 4,5,6  │  .txt │  Google Sheets    │
-│  Presets :     │            │       │  LibreOffice      │
-│  Lineaire      │  N colonnes│  Drag │                   │
-│  Outlier       │  Noms libres│  Drop │  Tabulations auto │
-│  Fibonacci     │            │       │  detectees        │
-│  Aleatoire     │            │  ; , TAB auto             │
-└─────────────────────────────────────────────────────────┘
-```
-
-### Résultats affichés
-
-- **Tableau de statistiques** avant/après (n, μ, σ, médiane, min, max, IQR, Q1/Q3, outliers)
-- **Histogrammes** avant/après via Chart.js (bins adaptatifs √n, clampés [4, 12])
-- **Vérification automatique** des propriétés (μ=0 ?, σ=1 ?, ‖X‖=1 ?, min=0 ?)
-- **Comparaison** toutes méthodes simultanément
-- **Export CSV** avec BOM UTF-8 (compatible Excel Windows)
-
----
-
-## 🤖 Diagnostic automatique
-
-Les outils Standardisation et Normalisation intègrent un **moteur de diagnostic** qui :
-
-1. Calcule les statistiques clés : skewness, kurtosis (excès), comptage outliers IQR×1.5, présence de valeurs négatives, magnitude max
-2. Attribue un **score /100** à chaque méthode selon les propriétés des données
-3. Génère un **arbre de décision** pas à pas expliquant le raisonnement
-4. Explique **pourquoi les autres méthodes sont moins adaptées** (avec leur score)
-5. Propose d'**appliquer directement** la méthode recommandée
-
-```
-Arbre de décision (exemple — données avec outlier) :
-─────────────────────────────────────────────────────
 [?] Y a-t-il des outliers ? (IQR × 1.5)
-    → OUI — 1 valeur hors bornes : [1000.0]
+    → OUI : 1 valeur hors bornes, [1000]
 
-[Y] Outliers détectés → Z-Score sera biaisé
-    La moyenne est tirée vers les extrêmes.
+[!] Min-Max et MaxAbs seront distordus
+    L'outlier devient le max et compresse les valeurs normales.
     On passe aux méthodes robustes.
 
-[?] Distribution très asymétrique ? skewness = 2.84
-    → OUI — Quantile sera plus puissant
+[?] Distribution très asymétrique ? skewness = 2.63
+    → OUI
 
-[✓] ROBUST SCALER recommandé (score: 88/100)
-    Médiane = 55.0, IQR = 40.0 — insensibles aux extrêmes.
-─────────────────────────────────────────────────────
+[✓] ROBUST SCALER recommandé (score : 80/100)
+    Médiane = 55, IQR = 45 : insensibles aux extrêmes.
 ```
+
+</details>
 
 ---
 
-## 📐 Les 9 méthodes couvertes
+## 📊 Cas d'usage
+
+- 🎓 **Étudiants en data science** : comprendre visuellement l'effet de chaque transformation
+- 👨‍🏫 **Enseignants** : illustrer les méthodes en cours avec des exemples interactifs
+- 🔍 **Explorateurs de données** : tester vite quelle méthode convient à un nouveau dataset
+- 📝 **Présentations** : montrer en direct la différence entre Z-Score et Robust Scaler
+
+---
+
+## 📐 Les 9 méthodes de mise à l'échelle
 
 | Méthode | Formule | Outil(s) | Score ML typique |
 |---------|---------|----------|-----------------|
 | Z-Score | `(x−μ)/σ` | Standardisation | ⭐⭐⭐⭐⭐ |
 | Robust Scaler | `(x−med)/IQR` | Standardisation + Normalisation | ⭐⭐⭐⭐⭐ |
 | Min-Max | `(x−min)/(max−min)` | Normalisation | ⭐⭐⭐⭐⭐ |
-| MaxAbs | `x/max|x|` | Normalisation | ⭐⭐⭐⭐ |
+| MaxAbs | `x/max\|x\|` | Normalisation | ⭐⭐⭐⭐ |
 | Quantile uniforme | rang percentile | Normalisation | ⭐⭐⭐⭐ |
 | Quantile normal | `Φ⁻¹(F(x))` | Normalisation | ⭐⭐⭐⭐ |
 | Mean Normalization | `(x−μ)/(max−min)` | Standardisation | ⭐⭐⭐ |
@@ -222,80 +235,122 @@ Arbre de décision (exemple — données avec outlier) :
 
 ---
 
-## 📁 Structure du projet
+## 📥 Import, résultats et export
 
-```
-data-preprocessing-lab/
-│
-├── standardisation_v3.html      # Outil 1 — Standardisation (4 méthodes)
-├── normalisation_v4.html         # Outil 2 — Normalisation (6 méthodes)
-├── data_cleaning_v2.html         # Outil 3 — Data Cleaning (11 catégories)
-│
-└── README.md                     # Ce fichier
-```
+Standardisation et Normalisation acceptent quatre modes d'entrée :
 
-> Chaque fichier est **100% autonome** — aucune dépendance locale, aucun `npm install`, aucun serveur.
-> La seule ressource externe est Chart.js chargée depuis `cdnjs.cloudflare.com`.
+| Liste simple | Colonnes manuelles | Import CSV | Coller un tableau |
+|---|---|---|---|
+| `10, 20, 30…` | plusieurs colonnes, noms libres | glisser-déposer `.csv` ou `.txt` | <kbd>Ctrl</kbd> + <kbd>V</kbd> depuis Excel, Google Sheets ou LibreOffice |
+| presets prêts à l'emploi | | séparateur `,` `;` ou tabulation détecté | tabulations détectées |
+
+Et affichent les mêmes résultats :
+
+- **Statistiques** avant/après : n, μ, σ, médiane, min, max, IQR, Q1/Q3, outliers
+- **Histogrammes** avant/après avec Chart.js (bins adaptatifs √n, entre 4 et 12)
+- **Vérification automatique** des propriétés : μ = 0 ? σ = 1 ? ‖X‖ = 1 ? min = 0 ?
+- **Comparaison** de toutes les méthodes en même temps
+- **Export CSV** du résultat (avec BOM UTF-8 dans Standardisation, pour Excel sous Windows)
 
 ---
 
 ## 🚀 Installation et utilisation
 
-### Option 1 — Ouvrir directement (recommandé)
-
 ```bash
-# Cloner le dépôt
-git clone https://github.com/amine-LabsCraft/data-preprocessing-lab.git
-
-# Ouvrir un outil dans votre navigateur
-open standardisation_v3.html       # macOS
-xdg-open standardisation_v3.html   # Linux
-start standardisation_v3.html      # Windows
+git clone https://github.com/amine-LabsCraft/ClearEtNet.git
+cd ClearEtNet
 ```
 
-Ou simplement **double-cliquer** sur n'importe quel fichier `.html`.
+Ensuite, **double-cliquez** sur le fichier `.html` de votre choix. C'est tout.
 
-### Option 2 — Via un serveur local (optionnel)
+| Étape | Action |
+|:---:|---|
+| **1** | Ouvrir l'outil dans le navigateur |
+| **2** | Charger un preset ou ses propres valeurs |
+| **3** | Cliquer sur « Diagnostic automatique » |
+| **4** | Appliquer la méthode recommandée |
+| **5** | Explorer statistiques, histogrammes et comparaison |
+| **6** | Exporter le CSV transformé |
 
-Si vous souhaitez tester avec import de fichiers CSV locaux depuis certains navigateurs :
+<details>
+<summary><b>🌐 Passer par un serveur local (optionnel)</b></summary>
 
 ```bash
 # Python 3
 python3 -m http.server 8080
 
-# Node.js
+# ou Node.js
 npx serve .
-
-# Ensuite ouvrir :
-# http://localhost:8080/standardisation_v3.html
 ```
 
-### Utilisation rapide
+Avec Python, la carte mentale est alors sur `http://localhost:8080/StanNormNett/schema.html`.
 
-1. **Ouvrir** le fichier HTML dans votre navigateur
-2. **Charger des données** — utiliser un preset ou coller vos propres valeurs
-3. **Lancer le diagnostic** — cliquer sur "Diagnostic automatique"
-4. **Appliquer et Exécuter** — la méthode recommandée est sélectionnée automatiquement
-5. **Explorer les résultats** — statistiques, histogrammes, comparaison
-6. **Exporter** — télécharger le CSV transformé
+</details>
+
+<details>
+<summary><b>🐍 Utiliser les versions Python en ligne de commande</b></summary>
+
+Deux programmes à menu interactif comparent, pour chaque méthode, le calcul manuel, pandas et scikit-learn.
+
+```bash
+pip install numpy pandas scikit-learn scipy matplotlib seaborn
+
+python StanNormNett/StandaNorma/TechniqueStanda/main_stan.py
+python StanNormNett/StandaNorma/TechniqueNorma/main_norm.py
+```
+
+</details>
+
+---
+
+## 📁 Structure du projet
+
+```
+ClearEtNet/
+├── README.md
+├── LICENSE
+├── assets/                                    # Animations du README
+└── StanNormNett/
+    ├── schema.html                            # Carte mentale du prétraitement
+    ├── Data cleaning/
+    │   ├── cleaning2.html                     # Outil Data Cleaning
+    │   ├── La_Bible_Nettoyage_Donnees_Python.pdf
+    │   └── Data_Cleaning_Bible_Python.pdf
+    ├── Outliers/
+    │   ├── outliers2.html                     # Outil Outliers
+    │   └── outlier_handled_poids.csv          # Exemple d'export
+    └── StandaNorma/
+        ├── TechniqueStanda/
+        │   ├── web_stand3.html                # Outil Standardisation
+        │   ├── main_stan.py                   # Version Python
+        │   ├── guide_standardisation.pdf
+        │   └── test_diagnostic.csv            # Données de test
+        └── TechniqueNorma/
+            ├── web_norm.html                  # Outil Normalisation
+            ├── main_norm.py                   # Version Python
+            └── guide_normalisation.pdf
+```
+
+Pas de `npm install`, pas de serveur. Seules ressources externes : Chart.js (`cdnjs.cloudflare.com`) et Google Fonts.
 
 ---
 
 ## 🔬 Aperçu technique
 
-### Algorithmes implémentés
+<details>
+<summary><b>Algorithmes implémentés</b></summary>
 
 #### Calcul des quantiles (Normalisation v4)
-Implémentation de la méthode **Hyndman-Fan type 7** (standard R et NumPy) :
+Méthode **Hyndman-Fan type 7** (standard R et NumPy) :
 ```
 h = (n - 1) × p
 Q(p) = sorted[floor(h)] + (h - floor(h)) × (sorted[floor(h)+1] - sorted[floor(h)])
 ```
 
-#### Inverse CDF normale (Quantile Normal)
-Approximation **Beasley-Springer-Moro** — erreur < 1.5×10⁻⁸ sur [0, 1] :
+#### Inverse CDF normale (Quantile normal)
+Approximation **Beasley-Springer-Moro**, erreur < 1.5×10⁻⁸ sur [0, 1] :
 ```
-Φ⁻¹(p) — approximation polynomiale rationnelle (9 coefficients)
+Φ⁻¹(p) : approximation polynomiale rationnelle (9 coefficients)
 Domaine de précision : [2.425×10⁻², 1 - 2.425×10⁻²]
 Queues : approximation par série de Taylor
 ```
@@ -317,7 +372,10 @@ Skewness = (1/n) × Σ((xᵢ - μ) / σ)³
 Kurtosis (excès) = (1/n) × Σ((xᵢ - μ) / σ)⁴ - 3
 ```
 
-### Architecture frontend
+</details>
+
+<details>
+<summary><b>Architecture frontend</b></summary>
 
 ```
 État global
@@ -332,7 +390,10 @@ Kurtosis (excès) = (1/n) × Σ((xᵢ - μ) / σ)⁴ - 3
     → garantit que l'export correspond au dernier calcul affiché
 ```
 
-### Sécurité XSS
+</details>
+
+<details>
+<summary><b>Sécurité XSS</b></summary>
 
 Tous les noms de colonnes fournis par l'utilisateur (CSV, saisie manuelle) sont échappés avant insertion dans `innerHTML` :
 
@@ -347,84 +408,79 @@ function escHtml(str) {
 }
 ```
 
-### Compatibilité navigateurs
+</details>
 
-| Navigateur | Support |
-|------------|---------|
-| Chrome 90+ | ✅ Complet |
-| Firefox 88+ | ✅ Complet |
-| Edge 90+ | ✅ Complet |
-| Safari 14+ | ✅ Complet |
-| Opera 76+ | ✅ Complet |
+<details>
+<summary><b>Compatibilité navigateurs</b></summary>
 
-> **Note Firefox** : l'export CSV utilise `Blob + URL.createObjectURL` avec `appendChild/removeChild` autour du `click()` — la méthode standard `a.click()` sur élément non attaché au DOM est ignorée par Firefox.
+| Chrome | Firefox | Edge | Safari | Opera |
+|:---:|:---:|:---:|:---:|:---:|
+| 90+ ✅ | 88+ ✅ | 90+ ✅ | 14+ ✅ | 76+ ✅ |
+
+> **Note Firefox** : l'export CSV utilise `Blob + URL.createObjectURL` avec `appendChild/removeChild` autour du `click()`. La méthode standard `a.click()` sur un élément non attaché au DOM est ignorée par Firefox.
+
+</details>
 
 ---
 
-## 🐛 Bugs connus et limitations
+## 🐛 Limites connues
 
-- Les **accentués** dans les noms de colonnes CSV peuvent s'afficher incorrectement si le fichier n'est pas encodé en UTF-8. Workaround : sauvegarder le CSV en UTF-8 depuis Excel (Fichier → Enregistrer sous → CSV UTF-8).
-- Le **Diagnostic automatique** analyse uniquement la **première colonne sélectionnée** en cas de multi-colonnes.
-- **Quantile Normal** peut produire des valeurs extrêmes (±4σ) pour les outliers prononcés — comportement attendu, pas un bug.
-- Les **formules mathématiques** dans les tableaux utilisent des caractères Unicode (Φ, ‖, μ, σ) qui peuvent ne pas s'afficher sur certains terminaux mais sont corrects dans les navigateurs modernes.
+- Les **accents** dans les noms de colonnes CSV peuvent s'afficher incorrectement si le fichier n'est pas encodé en UTF-8. Solution : l'enregistrer depuis Excel avec Fichier → Enregistrer sous → CSV UTF-8.
+- Le **diagnostic automatique** analyse uniquement la **colonne sélectionnée** en cas de données multi-colonnes.
+- **Quantile normal** peut produire des valeurs extrêmes (±4σ) pour les outliers prononcés. C'est le comportement attendu.
+- Les **symboles mathématiques** (Φ, ‖, μ, σ) peuvent ne pas s'afficher dans certains terminaux.
 
 ---
 
 ## 🤝 Contribuer
 
-Les contributions sont les bienvenues ! Voici comment participer :
+Les contributions sont les bienvenues.
 
 ```bash
-# 1. Forker le dépôt
-# 2. Créer une branche pour votre feature
+# 1. Forker le dépôt, puis créer une branche
 git checkout -b feature/ma-nouvelle-methode
 
-# 3. Committer vos changements
+# 2. Committer vos changements
 git commit -m "feat: ajout methode PowerTransformer (Box-Cox)"
 
-# 4. Pousser la branche
+# 3. Pousser la branche, puis ouvrir une Pull Request
 git push origin feature/ma-nouvelle-methode
-
-# 5. Ouvrir une Pull Request
 ```
 
-### Idées de contributions
+**Idées à prendre :**
 
 - [ ] **PowerTransformer** (Box-Cox / Yeo-Johnson) dans Normalisation
 - [ ] **L-moments** comme alternative robuste aux moments classiques
-- [ ] **Mode de comparaison multi-datasets** — appliquer la même méthode à plusieurs CSV
+- [ ] **Comparaison multi-datasets** : appliquer la même méthode à plusieurs CSV
 - [ ] **Export JSON** en plus du CSV
 - [ ] **Internationalisation** (EN/FR toggle)
 - [ ] **Tests unitaires** pour les algorithmes statistiques (Jest / Vitest)
 - [ ] **Thème clair** en plus du thème sombre
 
-### Standards de code
+<details>
+<summary><b>Standards de code</b></summary>
 
-- **Pas de framework** — JS vanilla ES5 compatible (pas de `const`/`let` dans les boucles critiques)
-- **Pas de `#` dans les couleurs hex** (héritage de la contrainte pptxgenjs — maintenu par cohérence)
-- **Escape systématique** de toutes les données utilisateur avant `innerHTML`
+- **Pas de framework** : JS vanilla compatible ES5 (pas de `const`/`let` dans les boucles critiques)
+- **Pas de `#` dans les couleurs hex** (héritage de la contrainte pptxgenjs, maintenu par cohérence)
+- **Échappement systématique** de toutes les données utilisateur avant `innerHTML`
 - **`type="button"`** sur tous les `<button>` hors formulaire natif
 
----
-
-## 📊 Cas d'usage
-
-Ce projet est utile pour :
-
-- 🎓 **Étudiants en data science** — comprendre visuellement l'impact de chaque transformation
-- 👨‍🏫 **Enseignants** — illustrer les méthodes en cours avec des exemples interactifs
-- 🔍 **Explorateur de données** — tester rapidement quelle méthode convient à un nouveau dataset
-- 📝 **Présentations** — démontrer en direct la différence entre Z-Score et Robust sur des données réelles
+</details>
 
 ---
 
 <div align="center">
 
-**Data Preprocessing Lab**  
-*by* **Amine Ait Ali** · Data & AI Engineer
+## 🧾 Dernière ligne du dataset
 
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+Un projet de nettoyage de données se devait de finir sur une ligne propre.
+
+<a href="https://github.com/amine-LabsCraft"><img src="assets/signature.svg" alt="Auteur : Amine Ait Ali. GitHub : amine-LabsCraft. Portfolio : amine-aitali-5752.netlify.app. Licence : MIT." width="100%"></a>
+
+**Auteur**<br>
+Amine Ait Ali : [GitHub](https://github.com/amine-LabsCraft), [portfolio](https://amine-aitali-5752.netlify.app/)
+
+Projet sous [licence MIT](LICENSE).
 
 [⬆ Retour en haut](#-data-preprocessing-lab)
 
