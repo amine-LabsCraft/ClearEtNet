@@ -163,14 +163,14 @@ Centre les données numériques, et les réduit selon la méthode choisie.
 Ce schéma résume les règles de score du diagnostic de l'outil Normalisation :
 
 ```mermaid
-flowchart LR
-    A(["Vos données"]) --> B{"Outliers ?<br/>IQR × 1,5"}
+flowchart TD
+    A(["Vos données"]) --> B{{"Outliers ?<br/>IQR × 1,5"}}
+    B -- "non" --> C{{"Valeurs négatives,<br/>centrées sur 0 ?"}}
     B -- "au moins 2, ou 1 seul<br/>avec asymétrie > 1" --> R["Robust Scaler"]
-    B -- "non" --> C{"Valeurs négatives,<br/>centrées sur 0 ?"}
+    C -- "non" --> D{{"Asymétrie > 2 ?"}}
     C -- "oui" --> M["MaxAbs"]
-    C -- "non" --> D{"Asymétrie > 2 ?"}
-    D -- "oui" --> Q["Quantile"]
     D -- "non" --> N["Min-Max"]
+    D -- "oui" --> Q["Quantile"]
 
     classDef depart fill:#12121a,stroke:#e8e8f5,color:#e8e8f5
     classDef question fill:#12121a,stroke:#00e5ff,color:#e8e8f5
